@@ -32,7 +32,7 @@ logger:
 2020-08-28 22:20:21 DEBUG (MainThread) [custom_components.pyscript.jupyter_kernel] shell_listen connected
 2020-08-28 22:20:21 DEBUG (MainThread) [custom_components.pyscript.jupyter_kernel] heartbeat_listen connected
 ```
-If you don't see the service call message that means `hass_pyscript_kernel.py` was not successful in making the service call via the httpd request.  With the `-vvv` option you should see output from `hass_pyscript_kernel.py` (where you starter Jupyter) that shows the URL it is attempting and the result. Check the token you set near the top of `hass_pyscript_kernel.py`.
+If you don't see the service call message that means `hass_pyscript_kernel.py` was not successful in making the service call via the httpd request.  With the `-vvv` option you should see output from `hass_pyscript_kernel.py` (where you started Jupyter) that shows the URL it is attempting and the result.
 
 Here's an example of output from `hass_pyscript_kernel.py -vvv` when running Jupyter console:
 ```
