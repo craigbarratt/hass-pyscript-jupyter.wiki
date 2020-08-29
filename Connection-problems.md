@@ -31,3 +31,38 @@ logger:
 2020-08-28 22:20:21 DEBUG (MainThread) [custom_components.pyscript.jupyter_kernel] heartbeat_listen connected
 ```
 If you don't see the service call message that means `hass_pyscript_kernel.py` was not successful in making the service call via the httpd request.  With the `-vvv` option you should see output from `hass_pyscript_kernel.py` (where you starter Jupyter) that shows the URL it is attempting and the result. Check the token you set near the top of `hass_pyscript_kernel.py`.
+
+Here's an example of output from `hass_pyscript_kernel.py -vvv` when running Jupyter console:
+```
+hass_pyscript_kernel.py: got jupyter client config={'shell_port': 51052, 'iopub_port': 51053, 'stdin_port': 51054, 'control_port': 51055, 'hb_port': 51056, 'ip': '127.0.0.1', 'key': '2ef959d7-d48314ef7a93ff9557e334f6', 'transport': 'tcp', 'signature_scheme': 'hmac-sha256', 'kernel_name': 'pyscript'}
+hass_pyscript_kernel.py: about to do service call post http://localhost:8123/api/services/pyscript/jupyter_kernel_start
+hass_pyscript_kernel.py: service call put http://localhost:8123/api/services/pyscript/jupyter_kernel_start returned 200
+hass_pyscript_kernel.py: about to do state get http://localhost:8123/api/states/pyscript.jupyter_ports_f4b39c0745
+hass_pyscript_kernel.py: state variable get http://localhost:8123/api/states/pyscript.jupyter_ports_f4b39c0745 returned {'iopub_port': 43504, 'hb_port': 43505, 'control_port': 43506, 'stdin_port': 43507, 'shell_port': 43508}
+hass_pyscript_kernel.py: hb_port listening for jupyter client at 127.0.0.1:51056
+hass_pyscript_kernel.py: stdin_port listening for jupyter client at 127.0.0.1:51054
+hass_pyscript_kernel.py: shell_port listening for jupyter client at 127.0.0.1:51052
+hass_pyscript_kernel.py: iopub_port listening for jupyter client at 127.0.0.1:51053
+hass_pyscript_kernel.py: control_port listening for jupyter client at 127.0.0.1:51055
+hass_pyscript_kernel.py: iopub_port connected to jupyter client; now trying pyscript kernel at 127.0.0.1:43504
+hass_pyscript_kernel.py: iopub_port pyscript kernel connected at 127.0.0.1:43504
+hass_pyscript_kernel.py: control_port connected to jupyter client; now trying pyscript kernel at 127.0.0.1:43506
+hass_pyscript_kernel.py: control_port pyscript kernel connected at 127.0.0.1:43506
+hass_pyscript_kernel.py: control_port connected to jupyter client; now trying pyscript kernel at 127.0.0.1:43506
+hass_pyscript_kernel.py: control_port pyscript kernel connected at 127.0.0.1:43506
+hass_pyscript_kernel.py: stdin_port connected to jupyter client; now trying pyscript kernel at 127.0.0.1:43507
+hass_pyscript_kernel.py: stdin_port pyscript kernel connected at 127.0.0.1:43507
+hass_pyscript_kernel.py: shell_port connected to jupyter client; now trying pyscript kernel at 127.0.0.1:43508
+hass_pyscript_kernel.py: shell_port pyscript kernel connected at 127.0.0.1:43508
+hass_pyscript_kernel.py: hb_port connected to jupyter client; now trying pyscript kernel at 127.0.0.1:43505
+hass_pyscript_kernel.py: hb_port pyscript kernel connected at 127.0.0.1:43505
+```
+and here's the output when Jupyter exits:
+```
+hass_pyscript_kernel.py: shell_port shutting down connections
+hass_pyscript_kernel.py: iopub_port shutting down connections
+hass_pyscript_kernel.py: hb_port shutting down connections
+hass_pyscript_kernel.py: stdin_port shutting down connections
+hass_pyscript_kernel.py: control_port shutting down connections
+hass_pyscript_kernel.py: control_port shutting down connections
+```
