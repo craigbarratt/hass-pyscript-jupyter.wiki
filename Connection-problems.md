@@ -1,6 +1,8 @@
 If Jupyter is unable to connect to pyscript in HASS, here are a few debugging suggestions:
 * Pyscript version 0.11 does not support Jupyter. You need to be running the master code, or the next release when it comes out (hopefully soon).  To confirm, look in the Services tab in the Developer Tools and confirm you can see a service `pyscript.jupyter_kernel_start`.
-* in `kernel.json`, add a `-vvv` argument after `hass_pyscript_kernel.py` to turn on debugging, eg:
+* Does your HASS host have a firewall that prevents inbound tcp connections? For each Jupyter session, pyscript listens for connections on 5 tcp ports starting at 50321 on the HASS host. If you are running a firewall you should open up at least 20 ports starting at 50321 (to allow a couple of concurrent sessions). If your firewall allows, you could limit inbound connections to only be permitted from the client running Jupyter.
+* Check the vales for `HASS_HOST`, `HASS_URL` and `HASS_TOKEN` in `hass_pyscript_kernel.py`.
+* In `kernel.json`, add a `-vvv` argument after `hass_pyscript_kernel.py` to turn on debugging, eg:
 ```json
 {
  "argv": [
@@ -13,7 +15,7 @@ If Jupyter is unable to connect to pyscript in HASS, here are a few debugging su
  "language": "python"
 }
 ```
-* turn on debugging for pyscript, eg in the HASS configuration file:
+* Turn on debugging for pyscript, eg in the HASS configuration file:
 ```yaml
 logger:
   logs:
