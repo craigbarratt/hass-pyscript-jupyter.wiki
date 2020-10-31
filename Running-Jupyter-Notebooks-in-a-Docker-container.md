@@ -48,15 +48,15 @@ sudo docker run -d --restart unless-stopped --name=jupyter \
     jupyter/datascience-notebook:latest
 ```
 
-Notes:
-
-- You do not need to include `JUPYTER_ENABLE_LAB=yes`. This just tells the container to use `jupyter lab` instead of `jupyter notebook`
-
-- Replace the `TZ` value with your timezone using the `TZ database name` from here: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List
-
-- If port 8888 is already taken on your host machine, replace the first `8888` with the port you want to use.
-
-- When I first tried running this container, `docker logs` showed that the container wasn't able to start due to ownership/permissions for the host folders I created. I created a new user on my host machine, ran `chown -R <path/to/host/folder>` for each host folder, and then added the `--user $UID --group-add users` line with $UID being the `uid` of the user I created (on non-Windows systems you can get this by running `id <username>`)
+> Notes:
+> 
+> - You do not need to include `JUPYTER_ENABLE_LAB=yes`. This just tells the container to use `jupyter lab` instead of `jupyter notebook`
+> 
+> - Replace the `TZ` value with your timezone using the `TZ database name` from here: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List
+> 
+> - If port 8888 is already taken on your host machine, replace the first `8888` with the port you want to use.
+> 
+> - When I first tried running this container, `docker logs` showed that the container wasn't able to start due to ownership/permissions for the host folders I created. I created a new user on my host machine, ran `chown -R <path/to/host/folder>` for each host folder, and then added the `--user $UID --group-add users` line with $UID being the `uid` of the user I created (on non-Windows systems you can get this by running `id <username>`)
 
 6. Assuming permissions and folders are set up correctly, after starting the container, you should be able to navigate to `<host IP/name>:<8888 or alternate port you picked>. You should see a screen asking you for a token.
 
@@ -79,4 +79,5 @@ DO NOT ENTER THE TOKEN IN YET!
 
 ## Troubleshooting
 - As mentioned in the configuration steps, Jupyter is a bit finicky with user permissions on the host machine. If the notes in the configuration steps don't help you, you can refer to the [Docker Options](https://jupyter-docker-stacks.readthedocs.io/en/latest/using/common.html#docker-options) section of the Jupyter Docker Stacks documentation to try to troubleshoot.
+
 - I used to only have an `External URL` configured that I used for Home Assistant both from within and outside my home. When trying to run commands in my Jupyter notebook using the external URL for `hass_host` and `hass_url`, I was not able to connect to my instance. I was able to get around this by creating an `Internal URL` and using that for `hass_host` and `hass_url` in `pyscript.conf` for the kernel.
