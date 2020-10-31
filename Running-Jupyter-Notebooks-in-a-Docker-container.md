@@ -35,7 +35,9 @@ Having this file there will ensure that the dependencies that the `pyscript` ker
 5. Create and run a Docker container using either `docker run` or `docker-compose` depending on your preference. I use `docker run`, so here's what my `run` command:
 
 ```bash
-sudo docker run -d --restart unless-stopped --name=jupyter \
+sudo docker run -d \
+    --restart unless-stopped \
+    --name=jupyter \
     -p 8888:8888 \
     --env TZ="US/Eastern" \
     --env JUPYTER_ENABLE_LAB=yes \
