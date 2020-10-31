@@ -1,5 +1,7 @@
 I often like to put applications that I use regularly into Docker containers so that they are accessible from multiple computers as I regularly switch between client machines and like to continue from where I left off. Setting up Jupyter in a Docker container that would also support `pyscript` was a bit complicated, so the following is a reproduction of the steps I took to get this working.
 
+***
+
 ## Configuration Steps
 1. Decide which Jupyter stack you want to use by reading the [Jupyter Docker Stacks documentation](https://jupyter-docker-stacks.readthedocs.io/en/latest/using/selecting.html). At a minimum, I would recommend you use `jupyter/minimal-notebook`, but feel free to use any of the other images if you are planning to use this installation for other purposes. I personally chose to use `jupyter/datascience-notebook` and that will be reflected in the `docker run` command further below, but all of the steps should remain the same regardless of which Stack image you choose to use.
 
