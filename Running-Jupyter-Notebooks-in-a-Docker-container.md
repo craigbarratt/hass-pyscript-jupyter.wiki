@@ -58,7 +58,7 @@ sudo docker run -d --restart unless-stopped --name=jupyter \
 > 
 > - When I first tried running this container, `docker logs` showed that the container wasn't able to start due to ownership/permissions for the host folders I created. I created a new user on my host machine, ran `chown -R <path/to/host/folder>` for each host folder, and then added the `--user $UID --group-add users` line with $UID being the `uid` of the user I created (on non-Windows systems you can get this by running `id <username>`)
 
-6. Assuming permissions and folders are set up correctly, after starting the container, you should be able to navigate to `<host IP/name>:<8888 or alternate port you picked>. You should see a screen asking you for a token.
+6. Assuming permissions and folders are set up correctly, after starting the container, you should be able to navigate to `<host IP/name>:<8888 or alternate port you picked>`. You should see a screen asking you for a token.
 
 7. Access the docker logs for your container (you can run `docker logs jupyter` to see them). Look for the following log entry:
 
