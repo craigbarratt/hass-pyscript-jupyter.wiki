@@ -37,7 +37,7 @@ I often like to put applications that I use regularly into Docker containers so 
 5. Create and run a Docker container using either `docker run` or `docker-compose` depending on your preference. I use `docker run`, so here's what my `run` command looks like:  
 
   ```bash
-  sudo docker run -d \
+  docker run -d \
       --restart unless-stopped \
       --name=jupyter \
       -p 8888:8888 \
