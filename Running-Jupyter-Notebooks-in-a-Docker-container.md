@@ -5,74 +5,74 @@ I often like to put applications that I use regularly into Docker containers so 
 
 2. Setup folders on your host machine to persist data from the container. The `docker run` command below assumes you use 2i so adjust it accordingly based on your choice.
 
-    i. Create minimally four folders for the following four target paths:
+    i. Create minimally four folders for the following four target paths:  
 
-| Path to Target in Container | Purpose |
-|-|-|
-| `/home/jovyan` | Your notebooks will be persisted to `path/to/host/folder/work`. Your settings will be persisted to `path/to/host/folder/.jupyter` |
-| `/opt/conda/share/jupyter/kernels/pyscript` | This is where your `pyscript` kernel files will be stored (`/opt/conda/share/jupyter/kernels/` is the KERNEL_DIRECTORY referred to in the [README](https://github.com/craigbarratt/hass-pyscript-jupyter#installation) |
-| `/usr/local/bin/start-notebook.d/` | See here for more info: https://jupyter-docker-stacks.readthedocs.io/en/latest/using/common.html#startup-hooks |
-| `/usr/local/bin/before-notebook.d/` | See here for more info:  https://jupyter-docker-stacks.readthedocs.io/en/latest/using/common.html#startup-hooks |
+  | Path to Target in Container | Purpose |
+  |-|-|
+  | `/home/jovyan` | Your notebooks will be persisted to `path/to/host/folder/work`. Your settings will be persisted to `path/to/host/folder/.jupyter` |
+  | `/opt/conda/share/jupyter/kernels/pyscript` | This is where your `pyscript` kernel files will be stored (`/opt/conda/share/jupyter/kernels/` is the KERNEL_DIRECTORY referred to in the [README](https://github.com/craigbarratt/hass-pyscript-jupyter#installation) |
+  | `/usr/local/bin/start-notebook.d/` | See here for more info: https://jupyter-docker-stacks.readthedocs.io/en/latest/using/common.html#startup-hooks |
+  | `/usr/local/bin/before-notebook.d/` | See here for more info:  https://jupyter-docker-stacks.readthedocs.io/en/latest/using/common.html#startup-hooks |
 
-    ii. If you wanted to be more targeted about storing data from `/home/jovyan`, you could replace that line in the table with the following two:
+    ii. If you wanted to be more targeted about storing data from `/home/jovyan`, you could replace that line in the table with the following two:  
 
-| Path to Target in Container | Purpose |
-|-|-|
-| `/home/jovyan/work` | Your notebooks will be persisted here. |
-| `/home/jovyan/.jupyter` | Your settings will be persisted here. |
+  | Path to Target in Container | Purpose |
+  |-|-|
+  | `/home/jovyan/work` | Your notebooks will be persisted here. |
+  | `/home/jovyan/.jupyter` | Your settings will be persisted here. |
 
 3. Follow the steps in the [README](https://github.com/craigbarratt/hass-pyscript-jupyter#installation) to copy the `pyscript` jupyter kernel to the host folder that will be linked to `/opt/conda/share/jupyter/kernels/pyscript`. Remember as you go through the instructions that `KERNEL_DIRECTORY` is `/opt/conda/share/jupyter/kernels/`.
 
-4. (This step is only needed if the `pyscript` kernel version you are using includes a `requirements.txt`) Create an executable file in the host folder that will be linked to `/usr/local/bin/start-notebook.d/` with the following content:
+4. (This step is only needed if the `pyscript` kernel version you are using includes a `requirements.txt`) Create an executable file in the host folder that will be linked to `/usr/local/bin/start-notebook.d/` with the following content:  
 
-```bash
-#!/usr/bin/bash
-pip install -r /opt/conda/share/jupyter/kernels/pyscript/requirements.txt
-```
+  ```bash
+  #!/usr/bin/bash
+  pip install -r /opt/conda/share/jupyter/kernels/pyscript/requirements.txt
+  ```  
 
-Having this file there will ensure that the dependencies that the `pyscript` kernel needs are installed before the notebook server gets started, even if you destroy and rebuild your container.
+  Having this file there will ensure that the dependencies that the `pyscript` kernel needs are installed before the notebook server gets started, even if you destroy and rebuild your container.
 
-5. Create and run a Docker container using either `docker run` or `docker-compose` depending on your preference. I use `docker run`, so here's what my `run` command:
+5. Create and run a Docker container using either `docker run` or `docker-compose` depending on your preference. I use `docker run`, so here's what my `run` command looks like:  
 
-```bash
-sudo docker run -d \
-    --restart unless-stopped \
-    --name=jupyter \
-    -p 8888:8888 \
-    --env TZ="US/Eastern" \
-    --env JUPYTER_ENABLE_LAB=yes \
-    --env RESTARTABLE=yes \
-    --user $UID --group-add users \
-    -v </path/to/host/folder/1>:/home/jovyan \
-    -v </path/to/host/folder/2>:/opt/conda/share/jupyter/kernels/pyscript \
-    -v </path/to/host/folder/3>:/usr/local/bin/start-notebook.d/ \
-    -v </path/to/host/folder/4>:/usr/local/bin/before-notebook.d/ \
-    jupyter/datascience-notebook:latest
-```
+  ```bash
+  sudo docker run -d \
+      --restart unless-stopped \
+      --name=jupyter \
+      -p 8888:8888 \
+      --env TZ="US/Eastern" \
+      --env JUPYTER_ENABLE_LAB=yes \
+      --env RESTARTABLE=yes \
+      --user $UID --group-add users \
+      -v </path/to/host/folder/1>:/home/jovyan \
+      -v </path/to/host/folder/2>:/opt/conda/share/jupyter/kernels/pyscript \
+      -v </path/to/host/folder/3>:/usr/local/bin/start-notebook.d/ \
+      -v </path/to/host/folder/4>:/usr/local/bin/before-notebook.d/ \
+      jupyter/datascience-notebook:latest
+  ```  
 
-> Notes:
-> 
-> - You do not need to include `JUPYTER_ENABLE_LAB=yes`. This just tells the container to use `jupyter lab` instead of `jupyter notebook`
-> 
-> - Replace the `TZ` value with your timezone using the `TZ database name` from here: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List
-> 
-> - If port 8888 is already taken on your host machine, replace the first `8888` with the port you want to use.
-> 
-> - When I first tried running this container, `docker logs` showed that the container wasn't able to start due to ownership/permissions for the host folders I created. I created a new user on my host machine, ran `chown -R <path/to/host/folder>` for each host folder, and then added the `--user $UID --group-add users` line with $UID being the `uid` of the user I created (on non-Windows systems you can get this by running `id <username>`)
+  > Notes:
+  > 
+  > - You do not need to include `JUPYTER_ENABLE_LAB=yes`. This just tells the container to use `jupyter lab` instead of `jupyter notebook`
+  > 
+  > - Replace the `TZ` value with your timezone using the `TZ database name` from here: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List
+  > 
+  > - If port 8888 is already taken on your host machine, replace the first `8888` with the port you want to use.
+  > 
+  > - When I first tried running this container, `docker logs` showed that the container wasn't able to start due to ownership/permissions for the host folders I created. I created a new user on my host machine, ran `chown -R <path/to/host/folder>` for each host folder, and then added the `--user $UID --group-add users` line with $UID being the `uid` of the user I created (on non-Windows systems you can get this by running `id <username>`)
 
 6. Assuming permissions and folders are set up correctly, after starting the container, you should be able to navigate to `<host IP/name>:<8888 or alternate port you picked>`. You should see a screen asking you for a token.
 
-7. Access the docker logs for your container (you can run `docker logs jupyter` to see them). Look for the following log entry:
+7. Access the docker logs for your container (you can run `docker logs jupyter` to see them). Look for the following log entry:  
 
-```
-[C 15:33:01.160 NotebookApp]
+  ```
+  [C 15:33:01.160 NotebookApp]
 
-    Copy/paste this URL into your browser when you connect for the first time,
-    to login with a token:
-        http://localhost:8888/?token=112bb073331f1460b73768c76dffb2f87ac1d4ca7870d46a
-```
+      Copy/paste this URL into your browser when you connect for the first time,
+      to login with a token:
+          http://localhost:8888/?token=112bb073331f1460b73768c76dffb2f87ac1d4ca7870d46a
+  ```  
 
-DO NOT ENTER THE TOKEN IN YET!
+  DO NOT ENTER THE TOKEN IN YET!
 
 8. If you scroll down on the page, you will see a section where you can enter the token and also set a password. I would recommend you take this approach because your password will persist even if you recreate the container, making it easier to log in the next time without having to check your logs. Alternatively, you can use the original token input form if you would rather use the locally generated token each time.
 
