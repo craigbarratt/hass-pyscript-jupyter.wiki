@@ -3,9 +3,9 @@ I often like to put applications that I use regularly into Docker containers so 
 ## Configuration Steps
 1. Decide which Jupyter stack you want to use by reading the [Jupyter Docker Stacks documentation](https://jupyter-docker-stacks.readthedocs.io/en/latest/using/selecting.html). At a minimum, I would recommend you use `jupyter/minimal-notebook`, but feel free to use any of the other images if you are planning to use this installation for other purposes. I personally chose to use `jupyter/datascience-notebook` and that will be reflected in the `docker run` command further below, but all of the steps should remain the same regardless of which Stack image you choose to use.
 
-2. Setup folders on your host machine to persist data from the container.
+2. Setup folders on your host machine to persist data from the container. The `docker run` command below assumes you use 2i so adjust it accordingly based on your choice.
 
-    a. Create minimally four folders for the following four target paths:
+    i. Create minimally four folders for the following four target paths:
 
 | Path to Target in Container | Purpose |
 |-|-|
@@ -14,7 +14,7 @@ I often like to put applications that I use regularly into Docker containers so 
 | `/usr/local/bin/start-notebook.d/` | See here for more info: https://jupyter-docker-stacks.readthedocs.io/en/latest/using/common.html#startup-hooks |
 | `/usr/local/bin/before-notebook.d/` | See here for more info:  https://jupyter-docker-stacks.readthedocs.io/en/latest/using/common.html#startup-hooks |
 
-    b. If you wanted to be more targeted about storing data from `/home/jovyan`, you could replace that line in the table with the following two:
+    ii. If you wanted to be more targeted about storing data from `/home/jovyan`, you could replace that line in the table with the following two:
 
 | Path to Target in Container | Purpose |
 |-|-|
