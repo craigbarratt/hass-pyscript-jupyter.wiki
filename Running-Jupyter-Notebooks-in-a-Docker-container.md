@@ -3,6 +3,7 @@ I often like to put applications that I use regularly into Docker containers so 
 ***
 
 ## Configuration Steps
+
 1. Decide which Jupyter stack you want to use by reading the [Jupyter Docker Stacks documentation](https://jupyter-docker-stacks.readthedocs.io/en/latest/using/selecting.html). At a minimum, I would recommend you use `jupyter/minimal-notebook`, but feel free to use any of the other images if you are planning to use this installation for other purposes. I personally chose to use `jupyter/datascience-notebook` and that will be reflected in the `docker run` command further below, but all of the steps should remain the same regardless of which Stack image you choose to use.
 
 2. Setup folders on your host machine to persist data from the container. The `docker run` command below assumes you use 2i so adjust it accordingly based on your choice.
@@ -82,6 +83,11 @@ I often like to put applications that I use regularly into Docker containers so 
 
 
 ## Troubleshooting
+
 - As mentioned in the configuration steps, Jupyter is a bit finicky with user permissions on the host machine. If the notes in the configuration steps don't help you, you can refer to the [Docker Options](https://jupyter-docker-stacks.readthedocs.io/en/latest/using/common.html#docker-options) section of the Jupyter Docker Stacks documentation to try to troubleshoot.
 
 - I used to only have an `External URL` configured that I used for Home Assistant both from within and outside my home. When trying to run commands in my Jupyter notebook using the external URL for `hass_host` and `hass_url`, I was not able to connect to my instance. I was able to get around this by creating an `Internal URL` and using that for `hass_host` and `hass_url` in `pyscript.conf` for the kernel.
+
+## Caveats
+
+- The Jupyter Docker Stacks are targeted for single user installations. If you are interested in setting up a multi-user installation, you should look at https://hub.docker.com/r/jupyterhub/jupyterhub. While the instructions here may not directly work for the `jupyterhub` image, with some Docker knowledge you may be able to adapt the instructions accordingly.
