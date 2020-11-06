@@ -24,16 +24,23 @@ I often like to put applications that I use regularly into Docker containers so 
   | `/home/jovyan/work` | Your notebooks will be persisted here. |
   | `/home/jovyan/.jupyter` | Your settings will be persisted here. |
 
-3. Follow the steps in the [README](https://github.com/craigbarratt/hass-pyscript-jupyter#installation) to copy the `pyscript` jupyter kernel to the host folder that will be linked to `/opt/conda/share/jupyter/kernels/pyscript`. Remember as you go through the instructions that `KERNEL_DIRECTORY` is `/opt/conda/share/jupyter/kernels/`.
-
-4. (This step is only needed if the `pyscript` kernel version you are using includes a `requirements.txt`) Create an executable file in the host folder that will be linked to `/usr/local/bin/start-notebook.d/` with the following content:  
+3. Create an executable file in the host folder that will be linked to `/usr/local/bin/start-notebook.d/` with the following content:  
 
   ```bash
   #!/usr/bin/bash
-  pip install -r /opt/conda/share/jupyter/kernels/pyscript/requirements.txt
+  pip install hass_pyscript_kernel
   ```  
 
-  Having this file there will ensure that the dependencies that the `pyscript` kernel needs are installed before the notebook server gets started, even if you destroy and rebuild your container.
+  Having this file there will ensure that the `pyscript` PyPI package is installed on the server, even if you destroy and rebuild your container.
+
+4. Create an executable file in the host folder that will be linked to `/usr/local/bin/before-notebook.d/` with the following content:  
+
+  ```bash
+  #!/usr/bin/bash
+  jupyter pyscript install
+  ```  
+
+  Having this file there will ensure that the `pyscript` PyPI package is installed on the server, even if you destroy and rebuild your container.
 
 5. Create and run a Docker container using either `docker run` or `docker-compose` depending on your preference. I use `docker run`, so here's what my `run` command looks like:  
 
