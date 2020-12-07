@@ -23,7 +23,7 @@ logger:
   logs:
     custom_components.pyscript: debug
 ```
-* Run Jupyter to see if the debug output gives a clue. With Juptyer console, here's an example of the expected debug output:
+* Run Jupyter to see if the debug output gives a clue. With Juptyer console, here's an example of the expected debug messages in the HASS log:
 ```
 2020-08-28 22:20:21 DEBUG (MainThread) [custom_components.pyscript] service call to jupyter_kernel_start: {'ip': '127.0.0.1', 'key': '2ef959d7-d48314ef7a93ff9557e334f6', 'transport': 'tcp', 'signature_scheme': 'hmac-sha256', 'kernel_name': 'pyscript', 'state_var': 'pyscript.jupyter_ports_f4b39c0745'}
 2020-08-28 22:20:21 INFO (MainThread) [custom_components.pyscript.jupyter_kernel] Starting session jupyter_0
