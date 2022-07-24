@@ -70,3 +70,4 @@ hass_pyscript_kernel: stdin_port shutting down connections
 hass_pyscript_kernel: control_port shutting down connections
 hass_pyscript_kernel: control_port shutting down connections
 ```
+Note: refer to [this issue](https://github.com/craigbarratt/hass-pyscript-jupyter/issues/16) if you are using https and having issues connecting
